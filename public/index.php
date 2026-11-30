@@ -23,10 +23,18 @@
             $error = $e->getMessage();
         }
     }
-
-    $libros = $repoLibros->todos();
+    $busqueda = trim($_GET['q'] ?? '');
+    $libros = $repoLibros->buscarPorTexto($busqueda);
     require __DIR__ . '/../vistas/cabecera.php';
 ?>
+<h2>Buscar</h2>
+<form method="get">
+    <input type="text" name='q' value="<?= e($busqueda) ?>" placeholder="Titulo o autor">
+    <button type="submit">Buscar</button>
+    <?php if ($busqueda !== ''): ?>
+        <a href="index.php">Mostrar todos</a>
+    <?php endif; ?>
+</form>
 <h2>Nuevo Libro</h2>
 <form method="post" class="alta">
     <input type="hidden" name="accion" value="alta">
