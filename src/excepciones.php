@@ -1,13 +1,17 @@
 <?php
-    // Excepción base de la aplicación: todas las demás heredan de ella.
-    class BibliotecaException extends Exception {}
+// ✅ Sistema de excepciones de la biblioteca
+// Todas heredan de BibliotecaException para un manejo centralizado
+// Excepción base de la app
+class BibliotecaException extends Exception {}
 
-    // Se lanza cuando un dato no cumple las reglas (titulo vacio, email mal escrito..)
-    class ValidacionException extends BibliotecaException {}
+// Para errores de validación: campo vacío, email mal formado, etc.
+class ValidacionException extends BibliotecaException {}
 
-    // Se lanza cuando se busca un id que no existe en el archivo JSON
-    class NoEncontradoException extends BibliotecaException {}
+// Cuando se busca un ID que no existe
+class NoEncontradoException extends BibliotecaException {}
 
-    // Se lanza cuando se intenta prestar un libro que ya está prestado
-    class NoDisponibleExeception extends BibliotecaException {}
-?>
+// Cuando se intenta prestar un libro ya prestado
+class NoDisponibleException extends BibliotecaException {}
+
+// Cuando un socio supera el límite de préstamos
+class LimitePrestamosException extends BibliotecaException {}

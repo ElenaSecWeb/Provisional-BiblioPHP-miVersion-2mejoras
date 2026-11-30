@@ -1,45 +1,50 @@
 <?php
+// ✅ Representa un socio de la biblioteca
+// Con validación de nombre y email, y soporte para guardado en JSON
+class Socio extends Entidad
+{
+ private string $nombre;
+ private string $email;
 
-    class Socio extends Entidad {
+ public function __construct(string $nombre, string $email)
+ {
+ $nombre = trim($nombre);
+ $email = trim($email);
 
-            private string $nombre;
-            private string $email;
+ if ($nombre === '') {
+ throw new ValidacionException("El nombre es obligatorio.");
+ }
+ if (filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
+ throw new ValidacionException("El email no es válido.");
+ }
 
-            public function __construct(string $nombre, string $email){
-                $nombre = trim($nombre);
-                $email = trim($email);
+ $this->nombre = $nombre;
+ $this->email = $email;
+ }
 
-                if ($nombre === '') {
-                    throw new ValidacionException("El nombre es obligatorio.");
-                }
-                if (filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
-                    throw new ValidacionException("El email no es válido");
-                }
+ public function getNombre(): string
+ {
+ return $this->nombre;
+ }
 
-                $this->nombre = $nombre;
-                $this->email = $email;
-            }
+ public function getEmail(): string
+ {
+ return $this->email;
+ }
 
-            public function getNombre():string {
-                return $this->nombre;
-            }
+ public function toArray(): array
+ {
+ return [
+ 'id' => $this->id,
+ 'nombre' => $this->nombre,
+ 'email' => $this->email,
+ ];
+ }
 
-            public function getEmail():string {
-                return $this->email;
-            }
-
-            public function toArray():array {
-                return [
-                    'id'=>$this->id,
-                    'nombre'=>$this->nombre,
-                    'email'=>$this->email,
-                ];
-            }
-
-            public static function fromArray(array $datos): Socio {
-                $socio = new Socio($datos['nombre'],$datos['email']);
-                $socio->setId((int)$datos['id']);
-                return $socio;
-            }
-    }    
-?>
+ public static function fromArray(array $datos): self
+ {
+ $socio = new self($datos['nombre'], $datos['email']);
+ $socio->setId((int)$datos['id']);
+ return $socio;
+ }
+}

@@ -1,2 +1,18 @@
-// Archivos
+# Archivos de prueba
 prueba.php
+test.php
+temp.php
+debug.php
+
+# Base de datos local (si usas un JSON para guardar)
+db.json
+datos.json
+*.json
+
+# Archivos de entorno o configuración
+.env
+config.php
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db

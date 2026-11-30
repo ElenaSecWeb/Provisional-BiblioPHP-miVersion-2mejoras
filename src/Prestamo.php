@@ -1,61 +1,69 @@
 <?php
+// ✅ Representa un préstamo activo en la biblioteca
+// Lleva control de fechas y estado (activo o devuelto)
+class Prestamo extends Entidad
+{
+ private int $libroId;
+ private int $socioId;
+ private string $fechaPrestamo;
+ private ?string $fechaDevolucion = null;
 
-    class Prestamo extends Entidad {
+ public function __construct(int $libroId, int $socioId, ?string $fechaPrestamo = null)
+ {
+ $this->libroId = $libroId;
+ $this->socioId = $socioId;
+ $this->fechaPrestamo = $fechaPrestamo ?? date('d-m-Y');
+ }
 
-        private int $libroId;
-        private int $socioId;
-        private string $fechaPrestamo;
-        private ?string $fechaDevolucion = null;
+ public function getLibroId(): int
+ {
+ return $this->libroId;
+ }
 
-        public function __construct(int $libroId, int $socioId, ?string $fechaPrestamo = null){
-            $this->libroId = $libroId;
-            $this->socioId = $socioId;
-            //Si no indica fecha, se usa la de hoy.
-            $this->fechaPrestamo = $fechaPrestamo ?? date('d-m-Y');        
-        }
+ public function getSocioId(): int
+ {
+ return $this->socioId;
+ }
 
-        public function getLibroId(): int {
-            return $this->libroId;
-        }
+ public function getFechaPrestamo(): string
+ {
+ return $this->fechaPrestamo;
+ }
 
-        public function getSocioId(): int {
-            return $this->socioId;
-        }
+ public function getFechaDevolucion(): ?string
+ {
+ return $this->fechaDevolucion;
+ }
 
-        public function getFechaPrestamo(): string {
-            return $this->fechaPrestamo;
-        }
+ public function estaActiva(): bool
+ {
+ return $this->fechaDevolucion === null;
+ }
 
-        public function getFechaDevolucion(): string {
-            return $this->fechaDevolucion;
-        }
+ public function registrarDevolucion(): void
+ {
+ if (!$this->estaActiva()) {
+ throw new BibliotecaException("Este préstamo ya fue devuelto.");
+ }
+ $this->fechaDevolucion = date('d-m-Y');
+ }
 
-        public function estaActivo(): bool {
-            return $this->fechaDevolucion === null;
-        }
+ public function toArray(): array
+ {
+ return [
+ 'id' => $this->id,
+ 'libroId' => $this->libroId,
+ 'socioId' => $this->socioId,
+ 'fechaPrestamo' => $this->fechaPrestamo,
+ 'fechaDevolucion' => $this->fechaDevolucion,
+ ];
+ }
 
-        public function registrarDevolucion():void {
-            if(!$this->estaActivo()) {
-                throw new BibliotecaException("Este prestamo ya estaba devuelto");
-            }
-            $this->fechaDevolucion = date('d-m-Y');
-        }
-
-        public function toArray():array {
-            return [
-                'id'=>$this->id,
-                'libroId'=>$this->libroId,
-                'socioId'=>$this->socioId,
-                'fechaPrestamo'=>$this->fechaPrestamo,
-                'fechaDevolucion'=>$this->fechaDevolucion,
-            ];
-        }
-
-        public static function fromArray(array $datos): Prestamo {
-            $prestamo = new Prestamo ((int)$datos['libroId'], (int)$datos['socioId'], $datos['fechaPrestamo']);
-            $prestamo->setId((int)$datos['id']);
-            $prestamo->fechaDevolucion = $datos['fechaDevolucion'];
-            return $prestamo;
-        }
-    }
-?>
+ public static function fromArray(array $datos): self
+ {
+ $prestamo = new self((int)$datos['libroId'], (int)$datos['socioId'], $datos['fechaPrestamo']);
+ $prestamo->setId((int)$datos['id']);
+ $prestamo->fechaDevolucion = $datos['fechaDevolucion'];
+ return $prestamo;
+ }
+}
