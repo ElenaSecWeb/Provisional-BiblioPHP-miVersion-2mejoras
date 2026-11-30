@@ -1,107 +1,121 @@
 [
-{
-"id": 2,
-"titulo": "Cien años de Soledad",
-"autor": "Gabriel García Márquez",
-"anio": 1967,
-"disponible": false
-},
-{
-"id": 3,
-"titulo": "El Invierno del Mundo",
-"autor": "John Boyne",
-"anio": 2007,
-"disponible": false
-},
-{
-"id": 4,
-"titulo": "La Ciudad de las Bestias",
-"autor": "Isabel Allende",
-"anio": 2002,
-"disponible": true
-},
-{
-"id": 5,
-"titulo": "Los ojos del perro siberiano",
-"autor": "Antonio Santa Ana",
-"anio": 1992,
-"disponible": false
-},
-{
-"id": 6,
-"titulo": "El Hambre",
-"autor": "Knut Hamsun",
-"anio": 1890,
-"disponible": true
-},
-{
-"id": 7,
-"titulo": "La Soledad era esto",
-"autor": "Gabriela Wiener",
-"anio": 2010,
-"disponible": true
-},
-{
-"id": 8,
-"titulo": "El túnel",
-"autor": "Ernesto Sabato",
-"anio": 1948,
-"disponible": true
-},
-{
-"id": 9,
-"titulo": "La casa de los espíritus",
-"autor": "Isabel Allende",
-"anio": 1982,
-"disponible": true
-},
-{
-"id": 10,
-"titulo": "Rayuela",
-"autor": "Julio Cortázar",
-"anio": 1963,
-"disponible": true
-},
-{
-"id": 11,
-"titulo": "La tregua",
-"autor": "Mario Benedetti",
-"anio": 1960,
-"disponible": true
-},
-{
-"id": 12,
-"titulo": "Nostalgia de la muerte",
-"autor": "José Agustín",
-"anio": 1968,
-"disponible": true
-},
-{
-"id": 13,
-"titulo": "El maestro de esgrima",
-"autor": "Arturo Pérez-Reverte",
-"anio": 1988,
-"disponible": true
-},
-{
-"id": 14,
-"titulo": "El sueño de los héroes",
-"autor": "Adolfo Bioy Casares",
-"anio": 1954,
-"disponible": true
-},
-{
-"id": 15,
-"titulo": "¿Sueñan los androides con ovejas eléctricas?",
-"autor": "Philip K. Dick",
-"anio": 1968,
-"disponible": true
-},
-{
-"id": 16,
-"titulo": "El abrazo del arpillero",
-"autor": "Camilla Läckberg",
-"anio": 2004,
-"disponible": true
-}
+    {
+        "id": 2,
+        "titulo": "Cien años de Soledad",
+        "autor": "Gabriel García Márquez",
+        "anio": 1967,
+        "disponible": false
+    },
+    {
+        "id": 3,
+        "titulo": "El Invierno del Mundo",
+        "autor": "John Boyne",
+        "anio": 2007,
+        "disponible": false
+    },
+    {
+        "id": 4,
+        "titulo": "La Ciudad de las Bestias",
+        "autor": "Isabel Allende",
+        "anio": 2002,
+        "disponible": true
+    },
+    {
+        "id": 5,
+        "titulo": "Los ojos del perro siberiano",
+        "autor": "Antonio Santa Ana",
+        "anio": 1992,
+        "disponible": false
+    },
+    {
+        "id": 6,
+        "titulo": "El Hambre",
+        "autor": "Knut Hamsun",
+        "anio": 1890,
+        "disponible": true
+    },
+    {
+        "id": 7,
+        "titulo": "La Soledad era esto",
+        "autor": "Gabriela Wiener",
+        "anio": 2010,
+        "disponible": true
+    },
+    {
+        "id": 8,
+        "titulo": "El túnel",
+        "autor": "Ernesto Sabato",
+        "anio": 1948,
+        "disponible": true
+    },
+    {
+        "id": 9,
+        "titulo": "La casa de los espíritus",
+        "autor": "Isabel Allende",
+        "anio": 1982,
+        "disponible": true
+    },
+    {
+        "id": 10,
+        "titulo": "Rayuela",
+        "autor": "Julio Cortázar",
+        "anio": 1963,
+        "disponible": true
+    },
+    {
+        "id": 11,
+        "titulo": "La tregua",
+        "autor": "Mario Benedetti",
+        "anio": 1960,
+        "disponible": true
+    },
+    {
+        "id": 12,
+        "titulo": "Nostalgia de la muerte",
+        "autor": "José Agustín",
+        "anio": 1968,
+        "disponible": false
+    },
+    {
+        "id": 13,
+        "titulo": "El maestro de esgrima",
+        "autor": "Arturo Pérez-Reverte",
+        "anio": 1988,
+        "disponible": true
+    },
+    {
+        "id": 14,
+        "titulo": "El sueño de los héroes",
+        "autor": "Adolfo Bioy Casares",
+        "anio": 1954,
+        "disponible": true
+    },
+    {
+        "id": 15,
+        "titulo": "¿Sueñan los androides con ovejas eléctricas?",
+        "autor": "Philip K. Dick",
+        "anio": 1968,
+        "disponible": true
+    },
+    {
+        "id": 16,
+        "titulo": "El abrazo del arpillero",
+        "autor": "Camilla Läckberg",
+        "anio": 2004,
+        "disponible": true
+    },
+    {
+        "id": 17,
+        "titulo": "El Resplandor",
+        "autor": "Stephen King",
+        "anio": 1977,
+        "disponible": false
+    },
+    {
+        "id": 18,
+        "titulo": "It",
+        "autor": "Stephen King",
+        "anio": 1986,
+        "disponible": true
+    }
 ]
